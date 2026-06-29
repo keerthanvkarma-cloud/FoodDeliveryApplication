@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitchen House - Sign Up</title>
+
+<style>
+
+:root{
+    --bg-black:#15130f;
+    --bg-charcoal:#1d1a15;
+    --card-bg:#242019;
+    --gold:#d4a843;
+    --gold-bright:#e8c468;
+    --text-light:#f1ede2;
+    --text-muted:#9c9686;
+    --border-dark:#332d22;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Arial, sans-serif;
+}
+
+body{
+    background:var(--bg-black);
+    min-height:100vh;
+    color:var(--text-light);
+}
+
+/* Navbar */
+.navbar{
+    background:var(--bg-charcoal);
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--border-dark);
+}
+
+.logo{
+    color:var(--gold-bright);
+    font-size:24px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    font-family:'Georgia', serif;
+}
+
+.logo span{
+    color:var(--text-light);
+    font-weight:400;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--text-muted);
+    margin-left:22px;
+    font-size:15px;
+    font-weight:600;
+}
+
+.nav-links a:hover{
+    color:var(--gold-bright);
+}
+
+/* Signup Container */
+.signup-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:85vh;
+    padding:30px 20px;
+}
+
+.signup-card{
+    width:460px;
+    background:var(--card-bg);
+    border:1px solid var(--border-dark);
+    padding:40px;
+    border-radius:12px;
+}
+
+.signup-card h1{
+    text-align:center;
+    color:var(--text-light);
+    margin-bottom:8px;
+    font-size:26px;
+    font-weight:700;
+    font-family:'Georgia', serif;
+}
+
+.signup-card .tagline{
+    text-align:center;
+    color:var(--text-muted);
+    font-size:14px;
+    margin-bottom:28px;
+}
+
+.error-msg{
+    background:rgba(200,80,80,0.12);
+    border:1px solid rgba(200,80,80,0.4);
+    color:#d97a7a;
+    padding:11px 14px;
+    border-radius:8px;
+    font-size:13.5px;
+    margin-bottom:18px;
+    text-align:center;
+    font-weight:600;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:var(--text-light);
+    font-size:14px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--border-dark);
+    border-radius:8px;
+    font-size:15px;
+    font-family:inherit;
+    background:var(--bg-black);
+    color:var(--text-light);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder{
+    color:var(--text-muted);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+    outline:none;
+    border-color:var(--gold);
+}
+
+.form-group textarea{
+    resize:none;
+    height:80px;
+}
+
+.form-group select option{
+    background:var(--bg-black);
+    color:var(--text-light);
+}
+
+.signup-btn{
+    width:100%;
+    padding:13px;
+    background:var(--gold);
+    color:var(--bg-black);
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.2s ease;
+    letter-spacing:0.3px;
+}
+
+.signup-btn:hover{
+    background:var(--gold-bright);
+}
+
+.login-link{
+    text-align:center;
+    margin-top:18px;
+    font-size:14px;
+}
+
+.login-link a{
+    text-decoration:none;
+    color:var(--gold-bright);
+    font-weight:600;
+}
+
+.login-link a:hover{
+    text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">KITCHEN<span> HOUSE</span></div>
+
+    <div class="nav-links">
+        <a href="home">Home</a>
+        <a href="login.html">Login</a>
+    </div>
+</div>
+
+<div class="signup-container">
+
+    <div class="signup-card">
+
+        <h1>Create Account</h1>
+        <p class="tagline">Sign up to start ordering your favorite food</p>
+
+        <script>
+            (function() {
+                var params = new URLSearchParams(window.location.search);
+                var error = params.get("error");
+                if (error) {
+                    document.write('<div class="error-msg">' + error + '</div>');
+                }
+            })();
+        </script>
+
+        <form action="SignUp" method="post">
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter Username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter Password" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter Email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" placeholder="Enter 10-digit phone number" pattern="\d{10}" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <textarea name="address" placeholder="Enter Address" required></textarea>
+            </div>
+
+            <button type="submit" class="signup-btn">Sign Up</button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

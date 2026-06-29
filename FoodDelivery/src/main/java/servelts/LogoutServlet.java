@@ -1,0 +1,39 @@
+package servelts;
+
+import java.io.IOException;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+/**
+ * LogoutServlet
+ * URL: /Logout
+ * Invalidates the current session and redirects to login.html
+ */
+@WebServlet("/Logout")
+public class LogoutServlet extends HttpServlet {
+
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+
+        HttpSession session = req.getSession(false);
+
+        if (session != null) {
+            String userName = (String) session.getAttribute("userName");
+            session.invalidate(); // destroy the session
+            System.out.println("LogoutServlet: user logged out → " + userName);
+        }
+
+        // Redirect to login page after logout
+        resp.sendRedirect("login.html");
+    }
+
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        doGet(req, resp);
+    }
+}
